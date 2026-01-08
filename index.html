@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Phishing Website Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #1d2671;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1d2671;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .safe {
+            background-color: #e6f7f0;
+            color: #1a7f5a;
+            border: 1px solid #1a7f5a;
+        }
+
+        .phishing {
+            background-color: #fdecea;
+            color: #b71c1c;
+            border: 1px solid #b71c1c;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 Phishing Detection</h1>
+    <p>AI-Based System to Detect Phishing Websites Using Machine Learning</p>
+
+    <form action="/predict" method="post">
+        <input type="text" name="url" placeholder="Enter website URL (e.g., https://example.com)" required>
+        <button type="submit">Check Website</button>
+    </form>
+
+    {% if prediction %}
+        {% if "Legitimate" in prediction %}
+            <div class="result safe">{{ prediction }}</div>
+        {% else %}
+            <div class="result phishing">{{ prediction }}</div>
+        {% endif %}
+    {% endif %}
+
+    <footer>
+        © 2026 | AI Cybersecurity Project
+    </footer>
+</div>
+
+</body>
+</html>
